@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StorySketch Book</title>
+    
+    <!-- Quill.js CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">StorySketch Book</h1>
+            <div class="toolbar">
+                <button id="saveBtn" class="btn btn-primary" title="Save your work">
+                    <span>💾</span> Save
+                </button>
+                <button id="loadBtn" class="btn btn-secondary" title="Load saved work">
+                    <span>📂</span> Load
+                </button>
+                <button id="clearBtn" class="btn btn-danger" title="Clear everything">
+                    <span>🗑️</span> Clear
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Story Writing -->
+            <section class="panel story-panel">
+                <div class="panel-header">
+                    <h2>✍️ Your Story</h2>
+                </div>
+                <div id="editor" class="editor-container"></div>
+            </section>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Right Panel - Sketch Drawing -->
+            <section class="panel sketch-panel">
+                <div class="panel-header">
+                    <h2>🎨 Your Sketch</h2>
+                    <div class="drawing-tools">
+                        <button id="drawBtn" class="tool-btn active" title="Draw">
+                            <span>✏️</span>
+                        </button>
+                        <button id="eraseBtn" class="tool-btn" title="Erase">
+                            <span>🧹</span>
+                        </button>
+                        <input type="color" id="colorPicker" value="#000000" title="Choose color">
+                        <input type="range" id="brushSize" min="1" max="50" value="5" title="Brush size">
+                        <span id="brushSizeLabel" class="brush-size-label">5px</span>
+                        <button id="clearCanvasBtn" class="tool-btn" title="Clear canvas">
+                            <span>🗑️</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="canvas"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden file input for loading -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- Quill.js -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    
+    <!-- Fabric.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
